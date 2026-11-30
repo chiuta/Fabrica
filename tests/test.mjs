@@ -367,6 +367,22 @@ for(const l of ['l1','l2','l3','l4','l5']){ await g.evaluate(l=>location.hash='#
 await g.evaluate(()=>location.hash='#/cert'); await g.waitForTimeout(100);
 ok(await g.locator('#certbox').count()===1,'certificat deblocat după lecții + test');
 await g.fill('#cname','Ion Popescu'); eq(await g.textContent('#certname'),'Ion Popescu','nume pe certificat'); const cn=await g.textContent('#certbox'); ok(/acreditare/.test(cn)&&/Cum citești/.test(cn),'certificat: titlu + mențiune fără acreditare');
+// 2.4.0: cod de verificare al certificatului (SHA-256 local), comparat cu un calcul independent din Node
+await g.waitForFunction(()=>/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(document.querySelector('#certcode').textContent));
+{ const code=await g.textContent('#certcode'); const pr=await g.evaluate(()=>{const k=Object.keys(localStorage).find(x=>/\.progress$/.test(x)); const P=JSON.parse(localStorage.getItem(k)); return {date:P.certDate,pct:P.test&&P.test.best?P.test.best.pct:'',title:document.querySelector('#certbox strong').textContent};});
+  const exp=crypto.createHash('sha256').update(['fabrica-cert-v1',pr.title,'Ion Popescu',pr.date,String(pr.pct)].join('|')).digest('hex').slice(0,16).toUpperCase().replace(/(.{4})(?=.)/g,'$1-');
+  eq(code,exp,'cod de verificare = SHA-256 independent (Node)');
+  await g.fill('#cname','Ion Popescu2'); await g.waitForFunction(c=>document.querySelector('#certcode').textContent!==c,code); ok(true,'codul se schimbă când se schimbă numele'); await g.fill('#cname','Ion Popescu'); await g.waitForFunction(c=>document.querySelector('#certcode').textContent===c,code);
+  await g.evaluate(()=>document.querySelector('#verbox').open=true);
+  const chk=async(n,d,s,c)=>{ await g.fill('#vname',n); await g.fill('#vdate',d); await g.fill('#vscore',s); await g.fill('#vcode',c); await g.click('[data-act="ver-check"]'); await g.waitForFunction(()=>document.querySelector('#vres').textContent.length>0); const t=await g.textContent('#vres'); await g.evaluate(()=>{document.querySelector('#vres').textContent='';}); return /corespunde: datele/.test(t); };
+  ok(await chk('Ion Popescu',pr.date,String(pr.pct),code.toLowerCase().replace(/-/g,' ')),'verificare: date corecte → corespunde (cod cu litere mici/spații)');
+  ok(!(await chk('Ion Popescu',pr.date,'1',code)),'verificare: scor modificat → NU corespunde');
+  ok(!(await chk('Altcineva',pr.date,String(pr.pct),code)),'verificare: nume modificat → NU corespunde');
+  ok(!(await chk('Ion Popescu',pr.date,String(pr.pct),'0000-0000-0000-0000')),'verificare: cod greșit → NU corespunde');
+  await axe(g,'generat, certificat cu verificare');
+  const keys=['cert_code','cert_code_note','ver_h','ver_name','ver_date','ver_score','ver_code','ver_btn','ver_ok','ver_bad'];
+  const miss=await g.evaluate(k=>{const J=JSON.parse(document.getElementById('i18n').textContent); return ['ro','en','fr','it','es','pt','de','hu'].flatMap(l=>k.filter(x=>!J[l]||!J[l][x]).map(x=>l+':'+x));},keys); eq(miss,[],'chei noi în 8 limbi');
+}
 await g.reload(); await g.waitForSelector('#main h1'); await g.evaluate(()=>location.hash='#/cert'); await g.waitForTimeout(80); eq(await g.textContent('#certname'),'Ion Popescu','numele persistă');
 await g.emulateMedia({media:'print'}); await g.evaluate(()=>document.body.classList.add('print-cert'));
 ok(await g.evaluate(()=>getComputedStyle(document.querySelector('.bar')).display==='none'&&getComputedStyle(document.querySelector('h1#pg')).display==='none'&&getComputedStyle(document.querySelector('#certbox')).display!=='none'),'tipărire: doar certificatul');

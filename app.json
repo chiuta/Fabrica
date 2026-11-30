@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "fabrica",
   "name": "Fabrica — cursuri și chestionare",
-  "version": "2.3.3",
-  "updated": "2026-11-22",
+  "version": "2.4.0",
+  "updated": "2026-11-29",
   "description": "Fabrica: fabrica de cursuri și chestionare. Scrii lecții, întrebări, dovezi și un test final și exporți un fișier HTML autonom, offline, cu CSP strict. Fără cont, fără telemetrie.",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
     "BroadcastChannel"
   ],
   "storageKeys": [],
-  "sizeBytes": 1078602,
-  "sha256": "d853a85fed0dcbfb56edb59457d9aa2744f173500eaa3f9825b5a4d562a9c192",
+  "sizeBytes": 1085648,
+  "sha256": "90f483226bd85f66908aceee4003fa483ecad25a484cd7f6d73e008cbef4dffc",
   "csp": {
     "present": true,
     "directives": {

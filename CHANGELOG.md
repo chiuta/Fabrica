@@ -1,8 +1,11 @@
 # Jurnal de modificări — Fabrica
 
-## Nepublicat
+## 2.4.0 — 2026-11-29
 
+- Nou: **cod de verificare pe certificatul de parcurgere** (în cursul exportat și în previzualizare): primele 64 de biți din SHA-256 peste titlu, nume, dată și scor, calculat local; secțiunea „Verifică un certificat” recalculează codul din datele introduse și spune dacă se potrivește. Detectează modificarea textului certificatului; **nu dovedește identitatea**, oricine poate calcula un cod pentru orice nume, iar certificatul rămâne informativ, fără valoare de acreditare (textul o spune).
 - Nou: export Anki (.anki.txt, separator tab, antet Anki) pentru întrebările din lecții și din banca testului (alegere, adevărat/fals, răspuns scurt, numeric, completare, ordonare, potrivire); etichete pe lecție; local, fără rețea. Textele noi sunt în 8 limbi (variantele neromâne asistate de AI). Test: tests/anki.test.mjs. Neverificat cu un Anki real, doar structura fișierului.
+- Teste: 8 verificări noi în `tests/test.mjs` (cod comparat cu un calcul SHA-256 independent din Node, trei cazuri de nepotrivire, 8 limbi, axe). Textele noi din fr/it/es/pt/de/hu sunt asistate de AI.
+- Existau deja (nu s-au dublat): export ZIP al cursului (index.html + README.md + `.course.json`) și pachet SCORM 1.2. SCORM 2004 NU s-a adăugat: nu am un LMS/validator la îndemână, iar SCORM 1.2 e și el testat doar pe un API simulat.
 
 ## 2.3.3 — 2026-11-20
 

@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 2.3.3 · **Last updated:** 2026-11-22
+**Version:** 2.4.0 · **Last updated:** 2026-11-29
 
 **Status:** stable · **Offline:** complete
 
@@ -89,4 +89,5 @@ Licence: MIT — see the `LICENSE` file in the repository root.
 - 1.1.3 — 2026-10-22: fff-kit 1.1.4: touch targets and minimum text size in the shared interface.
 - 1.1.5 — 2026-10-23: fallback message when JavaScript is disabled (noscript).
 - 2.0.0 — 2026-10-26: adaptive path (optional "extra" lessons and up to 3 rules per lesson: the score on the lesson's questions recommends another lesson; a suggestion only, it never blocks the order) and a learner-exportable progress notebook (`.caiet.json`) with a SHA-256 fingerprint and a course-version hash; the editor checks several notebooks at once. The fingerprint is an integrity checksum, not a signature: anyone can recompute it. SCORM 1.2 export added in 2.1.0 (see below); the randomized question bank already existed in the final test (seed, shuffle, count).
+- 2.4.0 — 2026-11-29: verification code (local SHA-256) on the completion certificate with a check form; informative, does not prove identity. See CHANGELOG.md.
 - 2.1.0 — 2026-10-27: numeric question type (with tolerance), SCORM 1.2 export (not tested on a real LMS), two course templates in Romanian; Undava bridge for numeric questions.
