@@ -1,5 +1,9 @@
 # Jurnal de modificări — Fabrica
 
+## Nepublicat
+
+- Nou: export Anki (.anki.txt, separator tab, antet Anki) pentru întrebările din lecții și din banca testului (alegere, adevărat/fals, răspuns scurt, numeric, completare, ordonare, potrivire); etichete pe lecție; local, fără rețea. Textele noi sunt în 8 limbi (variantele neromâne asistate de AI). Test: tests/anki.test.mjs. Neverificat cu un Anki real, doar structura fișierului.
+
 ## 2.3.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii
