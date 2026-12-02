@@ -78,7 +78,7 @@ The interface of the editor and of the generated courses: Romanian and English w
 
 ## Licence
 
-Licence: MIT — see the `LICENSE` file in the repository root.
+Licence: Apache-2.0 — see the `LICENSE` file in the repository root.
 
 ## History
 

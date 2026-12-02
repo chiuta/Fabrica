@@ -72,7 +72,7 @@ L'interface de l'éditeur et des cours générés : roumain et anglais rédigés
 
 ## Licence
 
-Licence : MIT — voir le fichier `LICENSE` à la racine du dépôt.
+Licence : Apache-2.0 — voir le fichier `LICENSE` à la racine du dépôt.
 
 ## Historique
 

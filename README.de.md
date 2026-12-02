@@ -72,7 +72,7 @@ Die Oberfläche des Editors und der erzeugten Kurse: Rumänisch und Englisch vom
 
 ## Lizenz
 
-Lizenz: MIT — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
+Lizenz: Apache-2.0 — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
 
 ## Verlauf
 

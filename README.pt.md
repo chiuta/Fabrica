@@ -72,7 +72,7 @@ A interface do editor e dos cursos gerados: romeno e inglês escritos pelo autor
 
 ## Licença
 
-Licença: MIT — ver o ficheiro `LICENSE` na raiz do repositório.
+Licença: Apache-2.0 — ver o ficheiro `LICENSE` na raiz do repositório.
 
 ## Histórico
 

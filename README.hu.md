@@ -72,7 +72,7 @@ A szerkesztő és a létrehozott tanfolyamok felülete: román és angol, a szer
 
 ## Licenc
 
-Licenc: MIT — lásd a `LICENSE` fájlt a tároló gyökerében.
+Licenc: Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében.
 
 ## Előzmények
 
