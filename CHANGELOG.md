@@ -1,5 +1,10 @@
 # Jurnal de modificări — Fabrica
 
+## 2.3.5 — 2026-12-13
+
+- Securitate: importul unei arhive ZIP dezarhiva toate intrările deodată, fără limită (o arhivă de 17 KB ocupa 200 MB de memorie; una mai mare putea bloca fila). Acum se dezarhivează doar fișierul de curs, în flux, cu plafon de 128 MB pe intrare și 256 MB pe total
+- SEO: `<title>` și descrierea mutate la începutul `<head>`, descriere scurtată la sub 160 de caractere; adăugate `canonical`, Open Graph/Twitter cu imagine, JSON-LD `WebApplication`, `robots.txt` și `sitemap.xml`
+
 ## 2.3.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
