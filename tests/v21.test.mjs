@@ -177,5 +177,9 @@ const un = await ed.evaluate(() => {
 eq([un.q.type, un.q.tol, un.q.answers[0].text, un.n], ['num', 0.1, '2.5', 1], 'export Undava: type num + tol');
 eq([un.back, un.errs], [[['num', 2.5, 0.1]], 0], 'import Undava: num cu toleranță -> tip numeric Fabrica');
 
+sect('[improve-2026-12] import: fișiere uriașe refuzate');
+{ const big = await ed.evaluate(() => { const f = new File(['{}'], 'x.course.json'); Object.defineProperty(f, 'size', {value: 70 * 1048576}); const before = JSON.stringify(window.__fabrica.course); __fabrica.importFile(f); return before === JSON.stringify(window.__fabrica.course); });
+  ok(big, 'importFile: JSON > 64 MB nu modifică cursul'); await ed.waitForTimeout(300);
+  ok(/limit/i.test(await ed.evaluate(() => document.documentElement.textContent)), 'importFile: mesaj de limită depășită'); }
 console.log(`\n${pass} teste reușite, ${fail} eșuate`);
 await browser.close(); process.exit(fail ? 1 : 0);

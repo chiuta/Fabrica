@@ -1,5 +1,10 @@
 # Jurnal de modificări — Fabrica
 
+## Neversionat — 2026-12-13
+
+- Robustețe: importul refuză fișierele de curs peste 64 MB (ZIP peste 256 MB, CSV peste 16 MB) cu mesajul existent de depășire a limitei, în loc să blocheze pagina
+- Teste: v21.test.mjs verifică refuzul
+
 ## 2.3.5 — 2026-12-13
 
 - Securitate: importul unei arhive ZIP dezarhiva toate intrările deodată, fără limită (o arhivă de 17 KB ocupa 200 MB de memorie; una mai mare putea bloca fila). Acum se dezarhivează doar fișierul de curs, în flux, cu plafon de 128 MB pe intrare și 256 MB pe total
