@@ -2,6 +2,7 @@
 
 ## 2.4.0 — 2026-12-26
 
+- Teste: `tests/adaptive.test.mjs` putea citi pagina înainte ca playerul să o redeseneze (`location.hash` se schimbă imediat, redesenarea vine abia la `hashchange`), de unde trei eșecuri intermitente la lecția sugerată; acum așteaptă ruta randată. Aplicația nu s-a schimbat.
 - Teste: scriptul JSON-LD (`application/ld+json`) nu se execută, deci nu mai cere hash CSP în verificarea independentă a editorului.
 - Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
 - fff-kit 1.8.3 (sursa din hub, reinjectată): modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere; modulul history — istoricul (instantaneele) salvat sub un slug cu majuscule (18–23 decembrie 2026) e copiat în baza curentă, fără suprascriere.

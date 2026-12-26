@@ -82,11 +82,15 @@ const fHtml = path.join(tmp, 'curs.html');
 const built = await ed.evaluate(async c => { const F = window.__fabrica; const r = await F.buildHtml(F.normCourse(c).course); return r.html; }, COURSE);
 fs.writeFileSync(fHtml, built);
 const pl = await mk('file://' + fHtml); await pl.waitForSelector('#main h1');
+// Playerul re-randează asincron (la `hashchange`), deși `location.hash` se schimbă imediat, iar `#main h1` există deja
+// din pagina veche: așteptăm ruta randată (state().route, setată în render()), nu adresa.
+const routed = r => pl.waitForFunction(k => window.FabricaPlayer.state().route === k, r);
+const go = async r => { await pl.evaluate(k => { location.hash = '#' + k; }, r); await routed(r); };
 const prog0 = await pl.evaluate(() => window.FabricaPlayer.state().P && JSON.stringify(window.FabricaPlayer.state().route));
 ok(!!prog0, 'player pornit');
 eq(await pl.locator('nav a[data-r^="/l/"]').count(), 4, 'meniu: toate cele 4 lecții');
 ok((await pl.locator('nav a[data-r="/l/l2"]').textContent()).includes('extra'), 'lecția opțională marcată „extra” în meniu');
-await pl.evaluate(() => location.hash = '#/l/l1'); await pl.waitForSelector('.q');
+await go('/l/l1');
 eq(await pl.locator('#adapt').count(), 0, 'fără recomandare înainte de a răspunde la toate întrebările');
 await pl.locator('.q').nth(0).getByLabel('Greșit q1').check(); await pl.locator('.q').nth(0).locator('[data-act="check"]').click();
 eq(await pl.locator('#adapt').count(), 0, 'fără recomandare după o singură întrebare din două');
@@ -96,8 +100,7 @@ await pl.evaluate(() => window.FabricaPlayer.reRender(false)); await pl.waitForS
 ok((await pl.textContent('#adapt')).includes('0%') && (await pl.textContent('#adapt')).includes('Recapitulare'), 'scor 0% -> recomandă „Recapitulare”');
 eq(await pl.evaluate(() => window.FabricaPlayer.adaptRec('l1')), {score: 0, to: 'l2', optional: true}, 'API adaptRec');
 await axe(pl, 'player, lecție cu recomandare');
-await pl.click('#adapt [data-act="adapt-go"]'); await pl.waitForFunction(() => location.hash === '#/l/l2');
-await pl.waitForSelector('#main h1');
+await pl.click('#adapt [data-act="adapt-go"]'); await routed('/l/l2');
 ok((await pl.textContent('#main h1')).includes('Recapitulare'), 'se deschide lecția sugerată');
 ok((await pl.textContent('#main')).includes('Lecție opțională'), 'notă „lecție opțională”');
 ok((await pl.locator('.pager a').first().getAttribute('href')) === '#/l/l1', 'din lecția opțională se poate reveni la lecția care a recomandat-o');
@@ -105,11 +108,11 @@ const afterOpt = await pl.evaluate(() => { const s = window.FabricaPlayer.state(
 await pl.click('[data-act="toggle-done"]');
 const st1 = await pl.evaluate(() => JSON.stringify(window.FabricaPlayer.state().P.done));
 ok(afterOpt === 0 && /l2/.test(st1), 'lecția opțională poate fi marcată');
-await pl.evaluate(() => location.hash = '#/'); await pl.waitForSelector('#main h1');
+await go('/');
 const meta0 = (await pl.textContent('#main dl.meta')).replace(/\s+/g, ' ');
 ok(/0\D+2/.test(meta0) && !/3/.test(meta0.replace(/Descriere.*/, '').replace(/\d{4}-\d{2}-\d{2}/g, '')), 'progres: doar cele 2 lecții obligatorii se numără — ' + meta0);
 // refacem lecția 1 cu răspunsuri corecte -> 100% -> Avansat
-await pl.evaluate(() => location.hash = '#/l/l1'); await pl.waitForSelector('.q');
+await go('/l/l1');
 for (const i of [0, 1]) { await pl.locator('.q').nth(i).locator('[data-act="retry"]').click(); await pl.locator('.q').nth(i).getByLabel('Corect q' + (i + 1)).check(); await pl.locator('.q').nth(i).locator('[data-act="check"]').click(); }
 await pl.evaluate(() => window.FabricaPlayer.reRender(false)); await pl.waitForSelector('#adapt');
 ok((await pl.textContent('#adapt')).includes('100%') && (await pl.textContent('#adapt')).includes('Avansat'), 'scor 100% -> recomandă „Avansat” (a doua regulă)');
@@ -119,13 +122,13 @@ await pl.evaluate(() => { const s = window.FabricaPlayer.state().P; s.ans.q2 = {
 eq(await pl.evaluate(() => window.FabricaPlayer.adaptRec('l1')), null, 'scor 75%: nicio regulă nu se potrivește (sub 60 / cel puțin 100)');
 await pl.evaluate(() => { const s = window.FabricaPlayer.state().P; s.ans.q2 = {s: 1, resp: 0}; });
 // certificat: doar lecțiile obligatorii
-for (const id of ['l1', 'l4']) { await pl.evaluate(i => { location.hash = '#/l/' + i; }, id); await pl.waitForSelector('[data-act="toggle-done"]'); if ((await pl.getAttribute('[data-act="toggle-done"]', 'aria-pressed')) === 'false') await pl.click('[data-act="toggle-done"]'); }
-await pl.evaluate(() => location.hash = '#/cert'); await pl.waitForSelector('#main h1');
+for (const id of ['l1', 'l4']) { await go('/l/' + id); if ((await pl.getAttribute('[data-act="toggle-done"]', 'aria-pressed')) === 'false') await pl.click('[data-act="toggle-done"]'); }
+await go('/cert');
 ok(await pl.locator('#cname').count() === 1, 'certificat disponibil fără lecția opțională „Avansat” (nebifată)');
 eq(pl.__errs, [], 'player: 0 erori/CSP'); eq(pl.__reqs, [], 'player: 0 cereri de rețea');
 
 sect('4. Caiet de progres cu amprentă');
-await pl.evaluate(() => location.hash = '#/settings'); await pl.waitForSelector('#nbname');
+await go('/settings');
 await pl.fill('#nbname', 'Ana Test');
 const [dn] = await Promise.all([pl.waitForEvent('download'), pl.click('[data-act="nb-export"]')]);
 ok(/\.caiet\.json$/.test(dn.suggestedFilename()), 'fișier .caiet.json');
