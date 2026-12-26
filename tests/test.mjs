@@ -39,7 +39,7 @@ const overflow=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.d
 const cspHashOK=html=>{
   const m=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/); if(!m) return false;
   const hs=(m[1].match(/'sha256-([^']+)'/g)||[]).map(x=>x.slice(8,-1));
-  const scripts=[...html.matchAll(/<script(?![^>]*type="application\/json")(?![^>]*type="text\/plain")[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(s=>s.trim());
+  const scripts=[...html.matchAll(/<script(?![^>]*type="application\/(?:ld\+)?json")(?![^>]*type="text\/plain")[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(s=>s.trim());
   return scripts.length>0 && scripts.every(s=>hs.includes(crypto.createHash('sha256').update(s,'utf8').digest('base64')));
 };
 
