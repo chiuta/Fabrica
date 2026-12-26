@@ -1,5 +1,11 @@
 # Jurnal de modificări — Fabrica
 
+## 2.4.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+- fff-kit 1.8.3 (sursa din hub, reinjectată): modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere; modulul history — istoricul (instantaneele) salvat sub un slug cu majuscule (18–23 decembrie 2026) e copiat în baza curentă, fără suprascriere.
+- Data afișată lângă versiune (în pagină / în copia de siguranță) rămăsese la o lansare veche: aliniată cu `last-updated`.
+
 ## 2.3.5 — 2026-12-13
 
 - Securitate: importul unei arhive ZIP dezarhiva toate intrările deodată, fără limită (o arhivă de 17 KB ocupa 200 MB de memorie; una mai mare putea bloca fila). Acum se dezarhivează doar fișierul de curs, în flux, cu plafon de 128 MB pe intrare și 256 MB pe total
