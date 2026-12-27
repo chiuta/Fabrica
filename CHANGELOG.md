@@ -1,5 +1,9 @@
 # Jurnal de modificări — Fabrica
 
+## 2.4.1 — 2026-12-27
+
+- «Șterge datele aplicației» golește acum și istoricul (instantaneele locale): la ștergerea cu reîncărcare, datele șterse rămâneau în „mașina timpului” (fff-kit 1.8.4). Dacă ai șters datele înainte de această versiune, apasă butonul încă o dată.
+
 ## 2.4.0 — 2026-12-26
 
 - Teste: `tests/adaptive.test.mjs` putea citi pagina înainte ca playerul să o redeseneze (`location.hash` se schimbă imediat, redesenarea vine abia la `hashchange`), de unde trei eșecuri intermitente la lecția sugerată; acum așteaptă ruta randată. Aplicația nu s-a schimbat.
