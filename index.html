@@ -8329,7 +8329,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-version" content="2.4.1">
 <meta name="last-updated" content="2026-12-27">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-FEE9Bpm4apQjOvDZjZMG2lgayVjC9yntFlE/d6uHyIY=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-WbFp3zQN+eNfR0LMKUsyFKV8IuQ8HunPxL2UgOeTf9g=' 'sha256-R//I5915N7bcHkdGKHQV+fedy3ITq0IbjF7VeLuvCck=' 'sha256-FrofyfNmEiVVPXKYysKA5UbJo7yUVDRwWlQlkAPW35o=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src about:; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-FEE9Bpm4apQjOvDZjZMG2lgayVjC9yntFlE/d6uHyIY=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-am9koP4snatE98Xz/KzJie91fMxA4HEiTK+sYQV3WEQ=' 'sha256-zJPP/49+piJJmvnzmDHyeAES6jHM6AnWBKxM3pwOASY=' 'sha256-FrofyfNmEiVVPXKYysKA5UbJo7yUVDRwWlQlkAPW35o=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src about:; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
 <style>
 :root{color-scheme:light;--bg:#f4f5f2;--panel:#ffffff;--sunk:#e9ece7;--border:#c3cac4;--text:#1b2220;--dim:#4a554f;--accent:#0a6560;--accent-fill:#0a6560;--accent-ink:#ffffff;--good:#1d6b34;--bad:#a82c22;--warn:#7a5a00;--good-bg:#e4f2e8;--bad-bg:#fbe9e7;--warn-bg:#fbf1d6;--radius:10px;--sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#13181a;--panel:#1b2123;--sunk:#0f1314;--border:#364044;--text:#e9e8e2;--dim:#a3adb0;--accent:#4fc9bd;--accent-fill:#4fc9bd;--accent-ink:#0b0f10;--good:#6fd08a;--bad:#ff9d94;--warn:#e8bd52;--good-bg:#17301f;--bad-bg:#38201e;--warn-bg:#352c10}}
@@ -9272,7 +9272,7 @@ input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
     return {title: ls.title, html: h};
   };
   function testHTML() {
-    var ft = D.finalTest, att = P.test.attempts || 0, t = buildTest(D, att), last = sess.testResult;
+    var ft = D.finalTest, att = P.test.attempts || 0, last = sess.testResult, t = last ? last.t : buildTest(D, att);
     var h = '<h1 id="pg">' + esc(T('test_title')) + '</h1>';
     h += '<p>' + esc(T('test_intro', {n: t.qs.length, t: ft.threshold, a: att + (last ? 0 : 1)})) + '</p>';
     if (P.test.best) h += '<p>' + esc(T('best_score')) + ': <strong>' + P.test.best.pct + '%</strong> ' + (P.test.best.passed ? '(' + esc(T('passed')) + ')' : '') + '</p>';
@@ -9435,7 +9435,7 @@ input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
       var res = {pct: pct, passed: passed, ts: new Date(FP.now ? FP.now() : Date.now()).toISOString(), attempt: P.test.attempts || 0};
       P.test.last = res; P.test.attempts = (P.test.attempts || 0) + 1;
       if (!P.test.best || pct > P.test.best.pct || (passed && !P.test.best.passed)) P.test.best = res;
-      saveP(); sess.testResult = {pct: pct, passed: passed, resp: resps};
+      saveP(); sess.testResult = {pct: pct, passed: passed, resp: resps, t: t};
       sess.testAttempt = P.test.attempts - 1;
       render(false); var rs = $('#result'); if (rs) { rs.focus(); } live(T('score') + ' ' + pct + '%. ' + T(passed ? 'passed' : 'failed')); return;
     }
@@ -10169,21 +10169,21 @@ function sget(k) { try { var v = localStorage.getItem(LS + k); return v == null 
 function sset(k, v) { memStore[k] = v; try { localStorage.setItem(LS + k, v); return true; } catch (e) { storageOK = false; return false; } }
 function sdel(k) { delete memStore[k]; try { localStorage.removeItem(LS + k); } catch (e) { } }
 
-var C = blankCourse('ro'), hist = [], hp = -1, panel = 'meta', sel = {li: 0, si: null}, openQ = {}, lintRes = [], csvTarget = null, imgTarget = null, lastExport = null, pvWidth = 'full', pvHtml = '';
+var C = blankCourse('ro'), hist = [], histA = [], hp = -1, panel = 'meta', sel = {li: 0, si: null}, openQ = {}, lintRes = [], csvTarget = null, imgTarget = null, lastExport = null, pvWidth = 'full', pvHtml = '';
 var TABS = ['meta', 'content', 'glossary', 'evidence', 'test', 'check', 'preview', 'export'];
 
 /* ---------- istoric (anulare/refacere) ---------- */
 function snapStr() { var o = {}; Object.keys(C).forEach(function (k) { if (k !== 'assets') o[k] = C[k]; }); return JSON.stringify(o); }
 function snap() {
-  var s = snapStr(); if (hist[hp] === s) { return; }
-  hist = hist.slice(0, hp + 1); hist.push(s); if (hist.length > 100) hist.shift(); hp = hist.length - 1;
+  var s = snapStr(), a = Object.assign({}, C.assets); if (hist[hp] === s) { histA[hp] = a; return; }
+  hist = hist.slice(0, hp + 1); histA = histA.slice(0, hp + 1); hist.push(s); histA.push(a); if (hist.length > 100) { hist.shift(); histA.shift(); } hp = hist.length - 1;
   updateUndo(); scheduleSave(); scheduleLint();
 }
 var snapSoon = debounce(snap, 500);
 function flushSnap() { snapSoon.flush(); snap(); }
-function restore(s) { var o = JSON.parse(s); o.assets = C.assets; C = o; clampSel(); }
-function undo() { flushSnap(); if (hp > 0) { hp--; restore(hist[hp]); afterHistory(); toast(t('undone')); } }
-function redo() { flushSnap(); if (hp < hist.length - 1) { hp++; restore(hist[hp]); afterHistory(); toast(t('redone')); } }
+function restore(i) { var o = JSON.parse(hist[i]); o.assets = Object.assign({}, histA[i]); C = o; clampSel(); }
+function undo() { flushSnap(); if (hp > 0) { hp--; restore(hp); afterHistory(); toast(t('undone')); } }
+function redo() { flushSnap(); if (hp < hist.length - 1) { hp++; restore(hp); afterHistory(); toast(t('redone')); } }
 function afterHistory() { updateUndo(); render(); scheduleSave(); scheduleLint(); }
 function updateUndo() { $('#btn-undo').disabled = hp <= 0; $('#btn-redo').disabled = hp >= hist.length - 1; }
 function clampSel() {
@@ -10194,8 +10194,21 @@ function clampSel() {
 function resetHistory() { hist = []; hp = -1; snap(); }
 
 /* ---------- salvare automată ---------- */
+/* revizia schiței: o filă rămasă în urmă nu mai scrie peste ce a salvat alta */
+var myRev = '', lastSaved = null, staleShown = false;
+var STALE = {ro: ['Altă filă a salvat între timp; această filă nu mai salvează.', 'Reîncarcă'], en: ['Another tab saved in the meantime; this tab no longer saves.', 'Reload'], de: ['Ein anderer Tab hat inzwischen gespeichert; dieser Tab speichert nicht mehr.', 'Neu laden'], fr: ['Un autre onglet a enregistré entre-temps ; cet onglet n’enregistre plus.', 'Recharger'], es: ['Otra pestaña ha guardado entretanto; esta pestaña ya no guarda.', 'Recargar'], it: ['Un’altra scheda ha salvato nel frattempo; questa scheda non salva più.', 'Ricarica'], pt: ['Outro separador guardou entretanto; este já não guarda.', 'Recarregar'], hu: ['Egy másik lap közben mentett; ez a lap már nem ment.', 'Újratöltés']};
+function markStale() {
+  var m = STALE[UL] || STALE.en, el = $('#savestate'); el.textContent = m[0]; el.className = 'bad';
+  if (!staleShown) { staleShown = true; toast(m[0], m[1], function () { location.reload(); }, true); }
+}
+function writeDraft() {
+  var j = JSON.stringify(C); if (j === lastSaved) return true;
+  if ((sget('rev') || '') !== myRev) { markStale(); return null; }
+  if (!sset('draft', j)) return false;
+  myRev = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sset('rev', myRev); lastSaved = j; return true;
+}
 var saveSoon = debounce(function () {
-  var ok = sset('draft', JSON.stringify(C));
+  var ok = writeDraft(); if (ok === null) return;
   var el = $('#savestate'); el.textContent = ok ? t('saved_local') : t('save_failed');
   el.className = ok ? 'dim' : 'bad';
 }, 700);
@@ -10774,7 +10787,7 @@ function onClick(e) {
     case 'imp': $('#filef').click(); break;
     case 'nbv-pick': $('#nbf').click(); break;
     case 'open-tpl': openTpl(); break;
-    case 'wipe': askDlg(t('wipe_confirm')).then(function (ok) { if (!ok) return; try { Object.keys(localStorage).filter(function (k) { return k.indexOf(LS) === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (er) { } memStore = {}; C = blankCourse(UL); hist = []; hp = -1; sel = {li: 0, si: null}; openQ = {}; lastExport = null; snap(); render(); toast(t('wiped')); }); break;
+    case 'wipe': askDlg(t('wipe_confirm')).then(function (ok) { if (!ok) return; try { Object.keys(localStorage).filter(function (k) { return k.indexOf(LS) === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (er) { } memStore = {}; myRev = ''; lastSaved = null; staleShown = false; C = blankCourse(UL); hist = []; hp = -1; sel = {li: 0, si: null}; openQ = {}; lastExport = null; snap(); render(); toast(t('wiped')); }); break;
   }
 }
 function openTpl() {
@@ -10803,9 +10816,10 @@ function init() {
   var l = sget('lang'); UL = LANGS.indexOf(l) >= 0 ? l : 'ro';
   $('#langSel').innerHTML = LANGS.map(function (x) { return '<option value="' + x + '" lang="' + x + '">' + LANG_NAMES[x] + '</option>'; }).join(''); $('#langSel').value = UL;
   setTheme(sget('theme') || 'auto');
-  var dr = sget('draft');
+  var dr = sget('draft'); myRev = sget('rev') || '';
   if (dr) { try { C = normCourse(JSON.parse(dr)).course; } catch (e) { C = blankCourse(UL); } } else C = blankCourse(UL);
   if (C.levels.length && C.levels[0].lessons.length) sel = {li: 0, si: 0}; else sel = {li: 0, si: null};
+  if (dr) lastSaved = JSON.stringify(C);
   applyStatic(); snap(); lintRes = lint(C);
   var root = document.body;
   root.addEventListener('input', onInput); root.addEventListener('change', onChange); root.addEventListener('click', onClick); document.addEventListener('keydown', onKey);
@@ -10816,7 +10830,8 @@ function init() {
   $('#dlg-tpl').addEventListener('click', function (e) { var b = e.target.closest('[data-tpl]'); if (b) useTemplate(b.getAttribute('data-tpl')); if (e.target.id === 'tpl-close') $('#dlg-tpl').close(); });
   $('#btn-help').addEventListener('click', function () { $('#dlg-help').showModal(); });
   $('#dlg-help').addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) $('#dlg-help').close(); });
-  window.addEventListener('beforeunload', function () { saveSoon.flush(); sset('draft', JSON.stringify(C)); });
+  window.addEventListener('beforeunload', function () { saveSoon.flush(); writeDraft(); });
+  window.addEventListener('storage', function (e) { if (e.key === null || e.key === LS + 'rev') { if ((localStorage.getItem(LS + 'rev') || '') !== myRev) markStale(); } });
   render();
   window.__fabrica = {
     get course() { return C; }, set course(v) { C = v; }, normCourse: normCourse, lint: lint, buildHtml: buildHtml, buildZip: buildZip, verifyHtml: verifyHtml, zipRead: zipRead, zipWrite: zipWrite, courseToJson: courseToJson, parseCourseJson: parseCourseJson,
