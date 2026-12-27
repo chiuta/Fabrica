@@ -1,5 +1,10 @@
 # Jurnal de modificări — Fabrica
 
+## 2.4.2 — 2026-12-27
+
+- Repară: rezultatul testului păstrează întrebările; anularea păstrează imaginile; o filă veche nu mai suprascrie schița
+- fff-kit 1.8.5: bara de zoom nu mai acoperă controale; anularea importului și sincronizarea nu mai pierd date.
+
 ## 2.4.1 — 2026-12-27
 
 - «Șterge datele aplicației» golește acum și istoricul (instantaneele locale): la ștergerea cu reîncărcare, datele șterse rămâneau în „mașina timpului” (fff-kit 1.8.4). Dacă ai șters datele înainte de această versiune, apasă butonul încă o dată.
